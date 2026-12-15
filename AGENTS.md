@@ -37,7 +37,8 @@ Applies to new work after a repository adopts this baseline; do not retroactivel
 
 ### Safety
 - Never print, log or commit tokens, passwords or keys. Use the credential helper the repository names.
-- A credential tool (`op`, `cred`) that fails inside an agent's sandbox is blocked by the sandbox, not a turned-off password-manager integration: never report it as off. Rerun only that command outside the sandbox through the agent's own exception or approval route; never turn the sandbox off for everything.
+- The 1Password CLI (`op`) does not work in agent sessions. Never use op, plan around it, or ask the user about it.
+- A credential tool (`cred`) that returns nothing inside an agent session: say which item and field were missing and go on without it. Never rerun it outside the sandbox, turn the sandbox off, or ask the user about 1Password.
 - One writer per checkout: separate worktrees for separate writers. Do not force-push, rebase or delete a branch another session may own.
 - Create worktrees only under the managed worktree parent. Never put clones, logs or backups at the top of the code root; the scheduled fleet cleanup reclaims stale worktrees and reports other leftovers. Never delete another session's work. Delete a branch when its change request merges.
 - Never send private-repository content to a model provider that trains on it or has no no-training commitment.
@@ -61,6 +62,7 @@ Applies to new work after a repository adopts this baseline; do not retroactivel
 - Shared skills are installed per machine from the fleet skills hub. Name the ones this repository expects below.
 
 ### Forge: GitHub
+- On every GitHub issue you work on, record an **Agent work** entry in the existing issue update, or one normal update if none exists, using the SureForge Agent work record standard. Record the run reference and environment, tool/agent, provider, reported model ID or display name, contribution and outcome, input/output/cached/total tokens and cost with currency when reported, usage source/scope and available evidence links. Keep runs and reviewers attributable, include failed attempts and rework, and update the same entry when a run resumes. Use unknown for missing values and label shared totals so they are counted once. If you lack issue write access, leave the entry in the normal result for the authorized writer. Keep sensitive evidence private.
 - Prefer REST (`gh api repos/OWNER/REPO/...`) to GraphQL for single reads: the rate-limit pools are shared by every session on the account.
 - Required checks and review rules are branch protection or rulesets; read them with `gh api`. Review-thread resolution needs GraphQL.
 <!-- fleet-core:end -->
