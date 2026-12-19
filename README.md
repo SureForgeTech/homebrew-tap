@@ -23,7 +23,7 @@ brew install sureforgetech/tap/sureforge-cfr
 ```
 Verify installation:
 ```sh
-cfr-free --version
+brew list --formula --versions sureforge-cfr
 ```
 
 To install the `sureforge-capture` application:
@@ -32,7 +32,7 @@ brew install --cask sureforgetech/tap/sureforge-capture
 ```
 Verify installation:
 ```sh
-brew list --cask sureforge-capture
+brew list --cask --versions sureforge-capture
 ```
 
 | Name | What it is | Kind |
