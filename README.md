@@ -15,6 +15,26 @@ Then install any of the tools below:
 brew install sureforgetech/tap/<name>
 ```
 
+### Installation Examples
+
+To install the `sureforge-cfr` command-line tool:
+```sh
+brew install sureforgetech/tap/sureforge-cfr
+```
+Verify installation:
+```sh
+cfr-free --version
+```
+
+To install the `sureforge-capture` application:
+```sh
+brew install --cask sureforgetech/tap/sureforge-capture
+```
+Verify installation:
+```sh
+brew list --cask sureforge-capture
+```
+
 | Name | What it is | Kind |
 | --- | --- | --- |
 | `sureforge-capture` | SureForge Capture (BugNarrator): narrate macOS testing sessions and turn them into bug reports | App (Apple silicon, macOS 14+) |
