@@ -1,6 +1,6 @@
 cask "sureforge-terminal" do
-  version "0.5.1"
-  sha256 "31e980581e542eec0851e30bb7729b505cf2fb9df40db7ee04f0ad213152eb98"
+  version "0.5.2"
+  sha256 "20ce798ffa2548a8fb7706ee5d0e9f8b6173294d8f0195fcac53d81088b80f0f"
 
   url "https://github.com/SureForgeTech/sureforge-terminal/releases/download/v#{version}/terminal-workspace-macos-v#{version}.app.dmg"
   name "SureForge Terminal"
