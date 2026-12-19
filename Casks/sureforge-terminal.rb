@@ -1,8 +1,8 @@
 cask "sureforge-terminal" do
-  version "0.1.0"
-  sha256 "ebce7199b799890bcfeb1bfe4d975387681275edbfbc7b2bf97de9daf45de98d"
+  version "0.5.1"
+  sha256 "31e980581e542eec0851e30bb7729b505cf2fb9df40db7ee04f0ad213152eb98"
 
-  url "https://github.com/SureForgeTech/sureforge-terminal/releases/download/v#{version}/terminal-workspace-macos-v#{version}.dmg"
+  url "https://github.com/SureForgeTech/sureforge-terminal/releases/download/v#{version}/terminal-workspace-macos-v#{version}.app.dmg"
   name "SureForge Terminal"
   name "Terminal Workspace"
   desc "Local-first SSH client with sessions, SFTP, snippets and port forwards"
