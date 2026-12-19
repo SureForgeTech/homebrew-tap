@@ -1,6 +1,6 @@
 cask "sureforge-capture" do
-  version "1.1.2"
-  sha256 "6cadca829d001a4996e475c4d1820f8c9cea7ec598314048baa6ffa6c24f1ad7"
+  version "1.2.1"
+  sha256 "11f6c34291b8d058defbb310a8baaec5ee40ddc8c0fb7bd86747fe76109d7e6c"
 
   url "https://github.com/SureForgeTech/sureforge-capture/releases/download/v#{version}/BugNarrator-v#{version}-macOS.dmg"
   name "SureForge Capture"
