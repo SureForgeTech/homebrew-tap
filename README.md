@@ -1,6 +1,8 @@
 # SureForgeTech Homebrew tap
 
-Install SureForge tools with [Homebrew](https://brew.sh) on macOS.
+Install SureForge tools with [Homebrew](https://brew.sh) on macOS. Run
+`brew update` first. Homebrew 5.1.11 or newer reads the app requirements
+as minimum macOS versions. Older releases may reject compatible Macs.
 
 Once per Mac, tap and trust it (Homebrew asks you to trust any tap that is not one of its own):
 
