@@ -6,9 +6,10 @@ This is a preview. Commands and file formats can change between versions.
 
 ## Before you start
 
-- **There is no sandbox.** The coder, check and reviewer run as you, with your access to files and the network. Use only commands you trust. A change to other files inside the worktree is detected afterwards; it is not prevented or undone. Changes anywhere else on your Mac are not noticed at all.
+- **There is no sandbox.** The coder, check and reviewer run as you, with your access to files and the network. Use only commands you trust. A change to other files inside the worktree is detected afterwards, except under `mutable_paths` (below); it is not prevented or undone. Changes anywhere else on your Mac are not noticed at all.
 - **Bring your own coder and reviewer.** The package has no AI model, no sign-in and no example commands. You write two small scripts that call the tools you already use.
-- **Reports stay on your Mac.** Everything your commands print is kept under `~/.local/state/sureforge`, without hiding secrets. Do not print passwords, keys or private prompts. `brew uninstall` does not remove this folder. If you set `XDG_STATE_HOME`, reports go there instead. After 64 kept reports for a repository, `sureforge doctor` tells you how to archive old ones.
+- **Reports stay on your Mac.** Everything your commands print is kept under `~/.local/state/sureforge`, without hiding secrets. Do not print passwords, keys or private prompts. `brew uninstall` does not remove this folder. If you set `XDG_STATE_HOME`, reports go there instead; `SUREFORGE_STATE_HOME` does the same and takes priority.
+- **At most 64 reports are kept for a repository.** After that, new runs are refused until you archive old ones. `sureforge doctor --contract contract.json` shows how many you have and the commands to use. For `--state`, give the `supervised` folder that contains the report's `runs` folder.
 - You need an Apple silicon Mac with macOS 13.5 or later, and Git.
 
 ## Install
@@ -58,7 +59,7 @@ sureforge run --contract contract.json --dry-run
 sureforge run --contract contract.json --yes
 ```
 
-The run ends with `awaiting human merge`. The new file is in `work`, not committed. To run again, first commit or remove it: the worktree must be clean.
+The run ends with `awaiting human merge`. The new file is in `work`, not committed. To repeat the two `run` commands, first remove the new file (`rm work/greeting.txt`). For real work, commit or remove the changes first: the worktree must be clean.
 
 ## Your own commands
 
@@ -74,7 +75,7 @@ Both scripts receive these variables:
 | `SUREFORGE_MUTABLE_PATHS` | Paths that are not inspected, as a JSON list |
 | `SUREFORGE_BASE_HEAD` | The commit the run started from |
 
-`PATH` and `TMPDIR` are always passed. Most others, including `HOME`, are left out unless you name them. Most AI tools need `HOME` and `USER` to find their sign-in, so add the names each step needs to `contract.json`:
+`PATH` and `TMPDIR` are always passed. Most others, including `HOME`, are left out unless you name them. Most AI tools need `HOME` and `USER` to find their sign-in, so add this block at the top level of `contract.json`, with the names each step needs:
 
 ```json
 "environment": {
@@ -91,7 +92,7 @@ Each step is stopped after 10 minutes. To allow more, set `timeout_ms` in `contr
 
 **The reviewer** starts in an empty folder. It also receives:
 
-- `SUREFORGE_REVIEW_INPUT_PATH`: a file with the exact change to review.
+- `SUREFORGE_REVIEW_INPUT_PATH`: a JSON file with the exact change to review. Each item in `entries` has the file's `path`, its old content (`base`) and its new content (`candidate`). The contents are base64-encoded, so decode them before you show them to a reviewer.
 - `SUREFORGE_WORKSPACE_PATH`: the worktree, if it needs to read more.
 
 It prints one JSON object and nothing else. Send other messages to standard error.
