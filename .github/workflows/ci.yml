@@ -36,7 +36,10 @@ jobs:
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: brew audit --strict --online --tap sureforgetech/tap
-      - name: Install and test the formula
+      - name: Install and test each formula
         run: |
-          brew install --formula sureforgetech/tap/sureforge-cfr
-          brew test sureforgetech/tap/sureforge-cfr
+          for file in Formula/*.rb; do
+            name="$(basename "$file" .rb)"
+            brew install --formula "sureforgetech/tap/$name"
+            brew test "sureforgetech/tap/$name"
+          done

@@ -41,14 +41,16 @@ brew list --cask --versions sureforge-capture
 | --- | --- | --- |
 | `sureforge-capture` | SureForge Capture (BugNarrator): narrate macOS testing sessions and turn them into bug reports | App (Apple silicon, macOS 14+) |
 | `sureforge-terminal` | SureForge Terminal: local-first SSH client with sessions, SFTP, snippets and port forwards | App (Apple silicon, macOS 13+) |
+| `sureforge-sandbox` | SureForge Sandbox: sealed local workspace for AI agents, with limited GitHub access (command: `oss-lane`). Read the [setup guide](docs/sureforge-sandbox.md) first | Command-line tool (Apple silicon; installs Lima, uv and the GitHub CLI automatically) |
 | `sureforge-cfr` | Self-hosted Title 38 CFR index with an MCP server and HTTP API (command: `cfr-free`) | Command-line tool (needs Node.js, installed automatically) |
 
-The apps are signed with SureForge's Apple Developer ID and notarized by Apple. Each entry installs the
+The apps are signed with the ABD Enterprises, Inc. Apple Developer ID and notarized by Apple. Each entry installs the
 release pinned in this tap; the tap is updated when a project publishes a new release.
 
 ## Reporting problems
 
-Open an issue in the project's own repository (linked from `brew info <name>`). For an install problem
+Open an issue in the project's own repository (linked from `brew info <name>`). If `brew info`
+links to this tap instead, open the issue here. For an install problem
 with this tap, open an issue here. Security problems: see the
 [security policy](https://github.com/SureForgeTech/.github/blob/main/SECURITY.md).
 
