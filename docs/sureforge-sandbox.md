@@ -21,11 +21,25 @@ Homebrew only unpacks files. `oss-lane setup` shows its plan, asks for your pass
 
 ## New installs
 
-1. Create your own GitHub App with no webhooks. Give it Contents, Pull requests and Issues write, Metadata read, and organization Self-hosted runners read-only. Give it no Workflows or Administration permission.
-2. Install the app only on the public repositories you choose.
-3. Save its private key at `~/.config/sureforge-sandbox/app.pem` with mode 600.
-4. Fill in the three settings files that `setup` names. They need the app's owner, App ID and installation ID, and the name of one private repository that Sandbox uses to prove the app cannot read it. Then run `oss-lane upgrade`.
-5. Choose a model before the first chat. The built-in default belongs to a provider plan you may not have.
+You need a Mac administrator account, and a GitHub account that administers the repositories you choose.
+
+1. Sign in to GitHub on the Mac with `gh auth login`, using that account. Sandbox uses this sign-in to check each repository before it lets agents use it. Without it, no repository is accepted.
+2. Create your own GitHub App with no webhooks. Give it Contents, Pull requests and Issues write, Metadata read, and organization Self-hosted runners read-only. Give it no Workflows or Administration permission.
+3. Install the app only on the public repositories you choose.
+4. Run `mkdir -p -m 700 ~/.config/sureforge-sandbox`, then save the app's private key there as `app.pem` with mode 600.
+5. Edit the three settings files that `oss-lane setup` names:
+   - `public-repositories.json`: list your repositories in place of the example.
+   - `oss-lane.json`: enter the app's owner, its App ID and installation ID as plain numbers without quotes, and the name of one private repository. Sandbox uses that repository to prove the app cannot read it.
+   - `sandbox-host.json`: keep the defaults unless your key is stored somewhere else.
+6. Run `oss-lane upgrade`.
+7. Run `oss-lane admitted-repositories --json` to see which repositories were accepted, and why any were refused.
+8. Connect a model provider inside OpenCode and choose a model before the first chat. The built-in default belongs to a provider plan you may not have. If your provider's site is blocked, allow it with `oss-lane allow HOST`.
+
+Sandbox refuses a repository that is archived, renamed or not public. It also refuses one that has any of these:
+
+- an Actions secret, or an organization secret it can see
+- its own self-hosted runners, or an organization runner group open to public repositories
+- an environment that holds secrets without both a required reviewer and a branch policy
 
 ## Existing private installs
 
@@ -43,7 +57,7 @@ Tested on clean macOS test machines with no GitHub sign-in: clean install, upgra
 - A new VM downloads Ubuntu from Ubuntu's current release address without a fixed checksum. While it is built, it also installs Node.js from NodeSource, Claude Code and the OpenCode CLI from npm, uv, and aider at their current versions. The OpenCode, GitHub CLI and Cursor agent programs that Sandbox itself uses are pinned by checksum.
 - Sandbox uses a pinned earlier version of SureForge AirGap. VMs made by it are not accepted by the current AirGap version.
 - An existing VM whose settings file was edited by hand may not receive the rule that keeps guest ports off the Mac, and setup does not report this.
-- `oss-lane remove` leaves the VM, settings, the `oss-lane` account, the shared folders and `/Library/SureForge/Sandbox` in place. Run it before `brew uninstall`.
+- `oss-lane remove` leaves the VM, settings, the `oss-lane` account, the shared folders and `/Library/SureForge/Sandbox` in place, and your home folder stays private to you. Run it before `brew uninstall`.
 - After any `brew upgrade` of Sandbox, Lima, uv or gh, run `oss-lane upgrade`.
 - The agent instructions in the VM are defaults. Edit them to suit your own way of working.
 
