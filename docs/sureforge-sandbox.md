@@ -2,6 +2,19 @@
 
 SureForge Sandbox 0.4.0 is for Apple silicon Macs.
 
+## What Sandbox separates, and what it does not
+
+Sandbox keeps AI agents away from your Mac, your files and your own GitHub sign-in. It does not keep your admitted repositories apart from each other.
+
+- All chats, for all admitted repositories, run as one user in one VM and share one workspace folder.
+- One GitHub token covers every admitted repository. It can push branches and write pull requests and issues on all of them. It cannot change workflows or reach repositories you did not admit.
+- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them out through a site you allow.
+- Programs and files left by one session stay. `oss-lane stop` followed by `oss-lane start` ends leftover programs; it does not remove files.
+
+Admit only repositories you would trust together. A repository you do not trust could affect the others.
+
+`oss-lane ask` gives an answer without using the GitHub token. In 0.4.0 it runs as the same user as the workspace, so do not rely on its answers in a VM that has run an untrusted session. Restarting the VM lowers this risk but does not remove it.
+
 ## Install
 
 ```sh
