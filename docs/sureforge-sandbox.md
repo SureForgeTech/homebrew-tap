@@ -17,10 +17,11 @@ Before you admit a repository, protect its main branch and require review on Git
 
 **If you ran something you do not trust:**
 
-1. Run `oss-lane stop`, and wait until `oss-lane status` lists the VM as Stopped. Running `start` straight away can cancel the stop.
-2. Replace the model provider keys you stored in the VM, at the provider.
-3. Check recent changes in every admitted repository.
-4. Treat the VM's files as unsafe. Version 0.4.0 has no command to rebuild the VM from scratch, so a restart alone is not a clean start.
+1. From the account that ran setup, run `oss-lane stop`, and wait until `oss-lane status` lists the VM as Stopped. Running `start` straight away can cancel the stop.
+2. Run `oss-lane repository-refresh --apply --json` to replace the GitHub token.
+3. At each model provider, revoke the keys you stored in the VM and sign out its sessions, including Cursor. Do not put new keys or sign-ins into this VM.
+4. Check recent changes in every admitted repository.
+5. Treat the VM's files as unsafe and leave the VM stopped. Version 0.4.0 has no command to rebuild the VM from scratch, and a restart is not a clean start.
 
 ## Install
 
