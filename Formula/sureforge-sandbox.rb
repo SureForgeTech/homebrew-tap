@@ -1,5 +1,5 @@
 class SureforgeSandbox < Formula
-  desc "Sealed local workspace for AI agents, with limited GitHub access"
+  desc "Workspace for AI agents, sealed off from your Mac"
   homepage "https://github.com/SureForgeTech/homebrew-tap"
   url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.4.0/sureforge-sandbox-0.4.0-macos-arm64.tar.gz"
   version "0.4.0"

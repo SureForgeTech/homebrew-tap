@@ -41,7 +41,7 @@ brew list --cask --versions sureforge-capture
 | --- | --- | --- |
 | `sureforge-capture` | SureForge Capture (BugNarrator): narrate macOS testing sessions and turn them into bug reports | App (Apple silicon, macOS 14+) |
 | `sureforge-terminal` | SureForge Terminal: local-first SSH client with sessions, SFTP, snippets and port forwards | App (Apple silicon, macOS 13+) |
-| `sureforge-sandbox` | SureForge Sandbox: sealed local workspace for AI agents, with limited GitHub access (command: `oss-lane`). Read the [setup guide](docs/sureforge-sandbox.md) first | Command-line tool (Apple silicon; installs Lima, uv and the GitHub CLI automatically) |
+| `sureforge-sandbox` | SureForge Sandbox: workspace for AI agents, sealed off from your Mac, with limited GitHub access (command: `oss-lane`). Read the [setup guide](docs/sureforge-sandbox.md) first | Command-line tool (Apple silicon; installs Lima, uv and the GitHub CLI automatically) |
 | `sureforge-cfr` | Self-hosted Title 38 CFR index with an MCP server and HTTP API (command: `cfr-free`) | Command-line tool (needs Node.js, installed automatically) |
 
 The apps are signed with the ABD Enterprises, Inc. Apple Developer ID and notarized by Apple. Each entry installs the
