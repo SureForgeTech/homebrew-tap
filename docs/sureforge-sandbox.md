@@ -32,7 +32,9 @@ You need a Mac administrator account, and a GitHub account that administers the 
    - `oss-lane.json`: enter the app's owner, its App ID and installation ID as plain numbers without quotes, and the name of one private repository. Sandbox uses that repository to prove the app cannot read it.
    - `sandbox-host.json`: keep the defaults unless your key is stored somewhere else.
 6. Run `oss-lane upgrade`.
-7. Run `oss-lane admitted-repositories --json` to see which repositories were accepted, and why any were refused.
+7. Wait a minute, then run `oss-lane admitted-repositories --json` to see which repositories were accepted. Run it again if the status is `unknown`.
+   - For the reason a repository was refused, look under `not_admitted` in `/Users/Shared/oss-lane/admitted-repositories.json`.
+   - After you fix something on GitHub, run `oss-lane repository-refresh --apply --json` to check again at once.
 8. Connect a model provider inside OpenCode and choose a model before the first chat. The built-in default belongs to a provider plan you may not have. If your provider's site is blocked, allow it with `oss-lane allow HOST`.
 
 Sandbox refuses a repository that is archived, renamed or not public. It also refuses one that has any of these:
