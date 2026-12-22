@@ -1,9 +1,9 @@
 class SureforgeSandbox < Formula
   desc "Workspace for AI agents, sealed off from your Mac"
   homepage "https://github.com/SureForgeTech/homebrew-tap"
-  url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.4.0/sureforge-sandbox-0.4.0-macos-arm64.tar.gz"
-  version "0.4.0"
-  sha256 "2a9907c5c18e2ee2681eb2f621d724a9966f5e523f448a9e5c72738a9591f7ed"
+  url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.4.1/sureforge-sandbox-0.4.1-macos-arm64.tar.gz"
+  version "0.4.1"
+  sha256 "55885c55ec990498726fa20fcc4d8652f953c48fff7b4a3cb07da1b185b8ed07"
   license all_of: ["Apache-2.0", "Python-2.0"]
 
   depends_on arch: :arm64
