@@ -8,7 +8,7 @@ This is a preview. Commands and file formats can change between versions.
 
 - You need a Mac with Apple silicon and macOS 13.5 or later, Git, and [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), signed in. With both, one writes and the other reviews.
 - For a pull request, your project must be on GitHub, and the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`).
-- **There is no sandbox.** The AI tools and your check run as you, with your access to files and the network. A change to other files inside the work folder is noticed afterwards and stops the run; it is not prevented. If you write your own contract, changes under its `mutable_paths` are not noticed. Changes anywhere else on your Mac are not noticed at all.
+- **There is no sandbox.** The AI tools and your check run as you, with your access to files and the network. A change to other files inside the work folder is noticed afterwards and stops the run; it is not prevented. The exception is folders that Git ignores for installed packages, build output and caches, such as `node_modules`: changes there are not noticed or reviewed, even though your check may use them. In a contract you write yourself, the same goes for everything under `mutable_paths`. Changes anywhere else on your Mac are not noticed at all.
 - **The package is unsigned.** Homebrew checks that the download is the file this tap names. That does not prove who built it.
 - **Your request is published in your project.** The GitHub issue holds it as you wrote it, with the plan, and the pull request holds it with the check command. Everyone who can read the project can read them. Put no passwords in either.
 - **Claude Code settings managed by an organization** are not supported for writing. Use Codex: `--coder codex`.
@@ -47,7 +47,7 @@ In your project's folder:
 sureforge start "WHAT YOU WANT"
 ```
 
-1. Your AI tool reads the project and writes a plan. This starts as soon as you run the command, before you say yes, and sends your request and what it reads to that tool's provider. You then see the plan: the files that may change, the check that must pass, who writes and who reviews. Nothing has changed yet.
+1. Your AI tool reads the project and writes a plan. This starts as soon as you run the command, before you say yes, and sends your request and what it reads to that tool's provider. The writing and review sessions do the same. You then see the plan: the files that may change, the check that must pass, who writes and who reviews. Nothing has changed yet.
 2. You say yes. It opens a GitHub issue with your request and the plan, which everyone who can read the project's issues can read.
 3. The AI writes the change, the check runs, and a second session reviews it. If it is not accepted, it tries to correct it at most twice.
 4. It opens the pull request. Read it, and merge it when you are happy with it.
@@ -60,6 +60,7 @@ sureforge start "WHAT YOU WANT"
 | `--ticket ABC-12` | Use your own ticket instead of a new GitHub issue |
 | `--no-pr` | Keep the change in a separate folder on your Mac |
 | `--coder`, `--reviewer` | `claude` or `codex` |
+| `--yes` | Go ahead without the question. It still stops if the AI had to invent the check |
 
 A pull request also needs a `git push` that works, and every commit in your current version must already be on GitHub's main branch. The plan says beforehand when no pull request can be opened, and why. Every message ends with what to do next. When you ask again after an issue was opened, add `--ticket LINK` with its link.
 
