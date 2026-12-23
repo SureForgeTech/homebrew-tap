@@ -1,16 +1,19 @@
 # SureForge Agent setup
 
-SureForge Agent (command: `sureforge`) runs one coding task at a time under a written contract. It starts your coder, runs your check, then asks a separate reviewer for a verdict. It stops there: you decide what to commit and merge.
+Say what you want changed. SureForge Agent (command: `sureforge`) asks the Claude Code or Codex you already have to write it in a separate copy of your project, runs your check, has a second AI session review it, and opens a pull request. You say yes before anything starts, and you decide what gets merged.
 
 This is a preview. Commands and file formats can change between versions.
 
 ## Before you start
 
-- **There is no sandbox.** The coder, check and reviewer run as you, with your access to files and the network. Use only commands you trust. A change to other files inside the worktree is detected afterwards, except under `mutable_paths` (below); it is not prevented or undone. Changes anywhere else on your Mac are not noticed at all.
-- **Bring your own coder and reviewer.** The package has no AI model, no sign-in and no example commands. You write two small scripts that call the tools you already use.
-- **Reports stay on your Mac.** Everything your commands print is kept under `~/.local/state/sureforge`, without hiding secrets. Do not print passwords, keys or private prompts. `brew uninstall` does not remove this folder. If you set `XDG_STATE_HOME`, reports go there instead; `SUREFORGE_STATE_HOME` does the same and takes priority.
-- **At most 64 reports are kept for a repository.** After that, new runs are refused until you archive old ones. `sureforge doctor --contract contract.json` shows how many you have and the commands to use. For `--state`, give the `supervised` folder that contains the report's `runs` folder.
-- You need an Apple silicon Mac with macOS 13.5 or later, and Git.
+- You need a Mac with Apple silicon and macOS 13.5 or later, Git, and [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), signed in. With both, one writes and the other reviews.
+- For a pull request, your project must be on GitHub, and the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`).
+- **There is no sandbox.** The AI tools and your check run as you, with your access to files and the network. A change to other files inside the work folder is noticed afterwards and stops the run; it is not prevented. Changes anywhere else on your Mac are not noticed at all.
+- **The package is unsigned.** Homebrew checks that the download is the file this tap names. That does not prove who built it.
+- **Your request is published in your project.** The GitHub issue holds it as you wrote it, with the plan, and the pull request holds it with the check command. Everyone who can read the project can read them. Put no passwords in either.
+- **Claude Code settings managed by an organization** are not supported for writing. Use Codex: `--coder codex`.
+- **It uses your AI plan:** at least one planning, one writing and one review session for each change.
+- **Records stay on your Mac** under `~/.local/state/sureforge`. Everything the AI tools and your check print is kept there, without hiding secrets. `brew uninstall` does not remove this folder. If you set `XDG_STATE_HOME`, it goes there instead; `SUREFORGE_STATE_HOME` does the same and takes priority.
 
 ## Install
 
@@ -18,10 +21,66 @@ This is a preview. Commands and file formats can change between versions.
 brew tap sureforgetech/tap
 brew trust --tap sureforgetech/tap
 brew install sureforgetech/tap/sureforge-agent
-sureforge doctor
 ```
 
-## Practice run
+To upgrade later: `brew update && brew upgrade sureforge-agent`.
+
+## Practice
+
+This makes a small project and asks for a real change in it. It is not on GitHub, so no issue or pull request is opened:
+
+```sh
+mkdir sureforge-practice && cd sureforge-practice && git init -b main
+echo 'export const greet = () => "Hello";' > greet.mjs
+git add . && git -c user.name=Practice -c user.email=practice@example.com commit -m "Start"
+sureforge start "Make greet take a name and return Hello, NAME" --check "grep -q name greet.mjs"
+sureforge trace
+```
+
+`start` shows a plan and asks. `trace` shows what happened. To clean up, delete the folder. Its records stay in the state folder named above.
+
+## Your own project
+
+In your project's folder:
+
+```sh
+sureforge start "WHAT YOU WANT"
+```
+
+1. It reads the project and shows a plan: the files that may change, the check that must pass, who writes and who reviews. Nothing has changed yet.
+2. You say yes. It opens a GitHub issue with your request and the plan, which everyone who can read the project's issues can read.
+3. The AI writes the change, the check runs, and a second session reviews it. If it is not accepted, it tries to correct it at most twice.
+4. It opens the pull request. Read it, and merge it when you are happy with it.
+
+`sureforge trace` shows the whole story at any time, and says "unknown" for anything it cannot know.
+
+| Option | Effect |
+| --- | --- |
+| `--check "npm test"` | The command that must pass, instead of the one it finds |
+| `--ticket ABC-12` | Use your own ticket instead of a new GitHub issue |
+| `--no-pr` | Keep the change in a separate folder on your Mac |
+| `--coder`, `--reviewer` | `claude` or `codex` |
+
+A pull request also needs a `git push` that works, and every commit in your current version must already be on GitHub's main branch. The plan says beforehand when no pull request can be opened, and why. Every message ends with what to do next. When you ask again after an issue was opened, add `--ticket LINK` with its link.
+
+### Without a pull request
+
+The change waits in the folder and on the branch that SureForge names, and is not committed yet. To keep it:
+
+```sh
+cd FOLDER && git add -A && git commit -m "What changed"
+cd YOUR_PROJECT && git merge BRANCH
+```
+
+### When a project has many runs
+
+SureForge keeps at most 64 run records for a project, and one change can use up to three. After that, new runs are refused, and the message gives the two commands that archive older ones: `sureforge reports export`, which copies the records you name into a new folder, and `sureforge reports reclaim`, which then takes the originals out of the active list (`sureforge reports restore` brings them back). One export takes at most 32 records, and `--destination` must be the full path of a folder that does not exist yet. The records are under `~/.local/state/sureforge/repositories`, one folder for each project. For `--state`, give the project's `supervised` folder. Each file in its `runs` folder is one record, and its name without `.json` is the ID.
+
+## More control: your own contract and scripts
+
+`sureforge start` writes a work contract and uses the scripts in the package. You can write both yourself, for example to use another AI tool. SureForge then stops after the review, and you commit and merge.
+
+### Practice run without an AI
 
 This run uses stand-in scripts and no AI, so you can see each step. The stand-in reviewer approves everything. Never use it for real work.
 
@@ -61,7 +120,7 @@ sureforge run --contract contract.json --yes
 
 The run ends with `awaiting human merge`. The new file is in `work`, not committed. To repeat the two `run` commands, first remove the new file (`rm work/greeting.txt`). For real work, commit or remove the changes first: the worktree must be clean.
 
-## Your own commands
+### Your own commands
 
 The workspace must be a linked Git worktree (`git worktree add`) with no uncommitted changes, on a branch that is not `main` or `master`.
 
@@ -109,9 +168,9 @@ Use a different tool or a fresh session for the review, so that the coder does n
 
 Changes under `mutable_paths` in the contract are not reviewed. Keep only caches there.
 
-## After a run
+### After a run
 
-Read the change and the report before you commit. `sureforge reports explain REPORT_PATH` explains a report; the run prints its path. An approval is only the reviewer's opinion. `sureforge deliver` can commit, push and open a GitHub pull request, but this guide does not cover it yet.
+Read the change and the report before you commit. `sureforge reports explain REPORT_PATH` explains a report; the run prints its path. An approval is only the reviewer's opinion.
 
 ## Help
 
