@@ -1,6 +1,6 @@
 # SureForge Sandbox
 
-SureForge Sandbox 0.4.0 is for Apple silicon Macs.
+SureForge Sandbox 0.5.0 is for Apple silicon Macs.
 
 ## What Sandbox separates, and what it does not
 
@@ -13,7 +13,7 @@ Sandbox keeps AI agents away from your Mac, your files and your own GitHub sign-
 
 Before you admit a repository, protect its main branch and require review on GitHub. Admit only repositories you would trust together.
 
-`oss-lane ask` gives an answer without using the GitHub token. In 0.4.0 it runs as the same user as the workspace, so do not rely on its answers in a VM that has run an untrusted session.
+`oss-lane ask` gives an answer without using the GitHub token. It runs as the same user as the workspace, so do not rely on its answers in a VM that has run an untrusted session.
 
 **If you ran something you do not trust:**
 
@@ -21,7 +21,7 @@ Before you admit a repository, protect its main branch and require review on Git
 2. Run `oss-lane repository-refresh --apply --json` to replace the GitHub token.
 3. At each model provider, revoke the keys you stored in the VM and sign out its sessions, including Cursor. Do not put new keys or sign-ins into this VM.
 4. Check recent changes in every admitted repository.
-5. Treat the VM's files as unsafe and leave the VM stopped. Version 0.4.0 has no command to rebuild the VM from scratch, and a restart is not a clean start.
+5. Treat the VM's files as unsafe and leave the VM stopped. There is no command to rebuild the VM from scratch, and a restart is not a clean start.
 
 ## Install
 
@@ -64,13 +64,25 @@ Sandbox refuses a repository that is archived, renamed or not public. It also re
 - its own self-hosted runners, or an organization runner group open to public repositories
 - an environment that holds secrets without both a required reviewer and a branch policy
 
+## Work with exact OpenCode conversations
+
+- `oss-lane session --json` with `{"operation":"list"}` lists recent conversations with the folder, repository and branch each one reports. Anything the VM cannot confirm is `null`.
+- The same command with `{"operation":"waiting"}` names the conversations that wait for a permission or an answer. The question itself stays in the VM.
+- `oss-lane open-session SESSION_ID DIRECTORY` reopens one exact conversation. It refuses when the conversation is gone or is in another folder.
+
+## OpenCode Build chat
+
+Run `oss-lane chat` and name a GitHub repository in the prompt. The prompt stays on the Mac until Sandbox has chosen where the work runs. Homebrew installs the pinned OpenCode 2.5.1 client that this chat uses.
+
 ## Existing private installs
 
 Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM restarts once, and one update job remains. `oss-lane rollback` returns to the earlier release.
 
 ## What was tested
 
-Tested on clean macOS test machines with no GitHub sign-in: clean install, upgrade from 0.3.26, an interrupted upgrade, rollback and a repeat upgrade.
+Version 0.4.0 was tested on clean macOS test machines with no GitHub sign-in: clean install, upgrade from 0.3.26, an interrupted upgrade, rollback and a repeat upgrade.
+
+For 0.5.0, the package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations was tested with test programs, not in a running VM.
 
 **Not yet tested: starting a real VM on this build.** The test machines cannot run a VM inside a VM, so the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
 
@@ -86,4 +98,4 @@ Tested on clean macOS test machines with no GitHub sign-in: clean install, upgra
 
 ## Licence
 
-Apache-2.0. The package contains compiled programs; the source is not published. It includes CPython and parts of SureForge AirGap, with their licence texts.
+Apache-2.0. The package contains compiled programs; the source is not published. It includes CPython and parts of SureForge AirGap, with their licence texts. Homebrew also installs the OpenCode client, under its MIT licence.
