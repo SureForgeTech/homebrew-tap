@@ -12,7 +12,7 @@ Each line says **PASS**, **FAIL** or **NOT CHECKED**. Sandbox runs these checks 
 |---|---|
 | **Your Mac's folders are not inside.** | The VM has no shared folders and no copy of the Mac's `/Users` folder. |
 | **The agent has an ordinary account inside the VM.** | It has no administrator rights and cannot read the VM's first-boot files. |
-| **The agent has no direct way onto the internet.** | Direct connections are tried, and none may succeed. Traffic has to use Sandbox's proxy. |
+| **The agent has no direct way onto the internet.** | Direct connections are tried while the internet is reachable through Sandbox's proxy, and none may succeed. With no internet, this says NOT CHECKED. |
 | **Common services on your Mac cannot be reached.** | The ports for SSH, PostgreSQL, SonarQube, Ollama and RustDesk are tried, directly and through the proxy, and none may connect. Other ports, such as Screen Sharing and file sharing, fall under the same rules but are not tried one by one. |
 | **Your home or office network cannot be reached.** | The router and your Mac's own addresses are tried, and none may connect. If a VPN hides the router, this says NOT CHECKED. |
 | **The Mac limits Sandbox's own account too.** | Its firewall rules and program limits must be in force. |
