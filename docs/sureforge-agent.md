@@ -1,6 +1,6 @@
 # SureForge Agent setup
 
-Say what you want changed. SureForge Agent (command: `sureforge`) asks the Claude Code or Codex you already have to write it in a separate copy of your project, runs your check, has a second AI session review it, and opens a pull request. You say yes before anything starts, and you decide what gets merged.
+Say what you want changed. SureForge Agent (command: `sureforge`) asks the Claude Code or Codex you already have to write it in a separate copy of your project, runs your check, has a second AI session review it, and opens a pull request. The AI first reads your project to write a plan. Nothing is changed or published until you say yes to that plan, and you decide what gets merged.
 
 This is a preview. Commands and file formats can change between versions.
 
@@ -8,7 +8,7 @@ This is a preview. Commands and file formats can change between versions.
 
 - You need a Mac with Apple silicon and macOS 13.5 or later, Git, and [Claude Code](https://code.claude.com/docs/en/setup) or [Codex](https://developers.openai.com/codex/cli), signed in. With both, one writes and the other reviews.
 - For a pull request, your project must be on GitHub, and the [GitHub CLI](https://cli.github.com) signed in (`gh auth login`).
-- **There is no sandbox.** The AI tools and your check run as you, with your access to files and the network. A change to other files inside the work folder is noticed afterwards and stops the run; it is not prevented. Changes anywhere else on your Mac are not noticed at all.
+- **There is no sandbox.** The AI tools and your check run as you, with your access to files and the network. A change to other files inside the work folder is noticed afterwards and stops the run; it is not prevented. If you write your own contract, changes under its `mutable_paths` are not noticed. Changes anywhere else on your Mac are not noticed at all.
 - **The package is unsigned.** Homebrew checks that the download is the file this tap names. That does not prove who built it.
 - **Your request is published in your project.** The GitHub issue holds it as you wrote it, with the plan, and the pull request holds it with the check command. Everyone who can read the project can read them. Put no passwords in either.
 - **Claude Code settings managed by an organization** are not supported for writing. Use Codex: `--coder codex`.
@@ -47,7 +47,7 @@ In your project's folder:
 sureforge start "WHAT YOU WANT"
 ```
 
-1. It reads the project and shows a plan: the files that may change, the check that must pass, who writes and who reviews. Nothing has changed yet.
+1. Your AI tool reads the project and writes a plan. This starts as soon as you run the command, before you say yes, and sends your request and what it reads to that tool's provider. You then see the plan: the files that may change, the check that must pass, who writes and who reviews. Nothing has changed yet.
 2. You say yes. It opens a GitHub issue with your request and the plan, which everyone who can read the project's issues can read.
 3. The AI writes the change, the check runs, and a second session reviews it. If it is not accepted, it tries to correct it at most twice.
 4. It opens the pull request. Read it, and merge it when you are happy with it.
