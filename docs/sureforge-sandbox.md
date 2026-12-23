@@ -2,13 +2,15 @@
 
 SureForge Sandbox 0.5.0 is for Apple silicon Macs.
 
+To see what Sandbox promises and check it on your own Mac, read [What SureForge Sandbox promises](sandbox-safety.md) and run `oss-lane safety`.
+
 ## What Sandbox separates, and what it does not
 
 Sandbox keeps AI agents away from your Mac, your files and your own GitHub sign-in. It does not keep your admitted repositories apart from each other.
 
 - Ordinary OpenCode and Cursor chats, for all admitted repositories, run as one user in one VM and share one workspace folder.
 - One GitHub token covers every admitted repository. It can change code on any branch, including the main branch, merge pull requests and publish releases, unless your GitHub rules prevent it. It cannot edit workflow files, but it can change scripts that your workflows run. It cannot write to repositories you did not admit.
-- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them out through any allowed site. GitHub, package registries and several model providers are allowed from the start.
+- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them to almost any public website. Public HTTPS sites are reachable by default. Only sites on threat blocklists, blocklists you add, and your own networks are refused.
 - Programs and files left by one session stay. Files left behind can start programs again, even after a restart.
 
 Before you admit a repository, protect its main branch and require review on GitHub. Admit only repositories you would trust together.
@@ -56,7 +58,7 @@ You need a Mac administrator account, and a GitHub account that administers the 
 7. Wait a minute, then run `oss-lane admitted-repositories --json` to see which repositories were accepted. Run it again if the status is `unknown`.
    - For the reason a repository was refused, look under `not_admitted` in `/Users/Shared/oss-lane/admitted-repositories.json`.
    - After you fix something on GitHub, run `oss-lane repository-refresh --apply --json` to check again at once.
-8. Connect a model provider inside OpenCode and choose a model before the first chat. The built-in default belongs to a provider plan you may not have. If your provider's site is blocked, allow it with `oss-lane allow HOST`.
+8. Connect a model provider inside OpenCode and choose a model before the first chat. The built-in default belongs to a provider plan you may not have. If Sandbox has fallen back to its built-in site list and your provider is not on it, allow it with `oss-lane allow HOST`. This does not override the threat blocklists.
 
 Sandbox refuses a repository that is archived, renamed or not public. It also refuses one that has any of these:
 
@@ -74,6 +76,8 @@ Sandbox refuses a repository that is archived, renamed or not public. It also re
 
 Run `oss-lane chat` and name a GitHub repository in the prompt. The prompt stays on the Mac until Sandbox has chosen where the work runs. Homebrew installs the pinned OpenCode 2.5.1 client that this chat uses.
 
+Chat can start work on any repository that GitHub confirms is public, not only the ones you admitted. That gives no extra GitHub permissions. A private repository needs a separate offline worker and your approval first.
+
 ## Existing private installs
 
 Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM restarts once, and one update job remains. `oss-lane rollback` returns to the earlier release.
@@ -82,9 +86,9 @@ Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its dis
 
 Version 0.4.0 was tested on clean macOS test machines with no GitHub sign-in: clean install, upgrade from 0.3.26, an interrupted upgrade, rollback and a repeat upgrade.
 
-For 0.5.0, the package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations was tested with test programs, not in a running VM.
+For 0.5.0, the package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations, Build chat and the safety report were tested with test programs, not in a running VM.
 
-**Not yet tested: starting a real VM on this build.** The test machines cannot run a VM inside a VM, so the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
+**Not yet tested: starting a real VM on this build.** The test machines cannot run a VM inside a VM. In the 0.4.0 upgrade tests the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
 
 ## Known limits
 
