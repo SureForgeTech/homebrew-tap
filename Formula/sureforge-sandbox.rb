@@ -3,7 +3,7 @@ class SureforgeSandbox < Formula
   homepage "https://github.com/SureForgeTech/homebrew-tap"
   url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.5.0/sureforge-sandbox-0.5.0-macos-arm64.tar.gz"
   version "0.5.0"
-  sha256 "2e285146bb67aacf040886e6d257998c0cacac9c7513ca203aead11677834639"
+  sha256 "7ff2c2a999b120ff2da42163cb86279bde071267e2da10686d9b5e6ddebc99f4"
   license all_of: ["Apache-2.0", "MIT", "Python-2.0"]
 
   depends_on arch: :arm64
