@@ -63,8 +63,9 @@ class SureforgeSandbox < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/oss-lane --version")
-    assert_match "opencode v2.5.1", shell_output("#{prefix}/opencode-chat/opencode --version")
     assert_match "not set up", shell_output("#{bin}/oss-lane status", 1)
     refute_path_exists testpath/".local"
+    # The OpenCode client makes its own folders on first run, so it comes last.
+    assert_match "opencode v2.5.1", shell_output("#{prefix}/opencode-chat/opencode --version")
   end
 end
