@@ -10,7 +10,7 @@ Sandbox keeps AI agents away from your Mac, your files and your own GitHub sign-
 
 - Ordinary OpenCode and Cursor chats, for all admitted repositories, run as one user in one VM and share one workspace folder.
 - One GitHub token covers every admitted repository. It can change code on any branch, including the main branch, merge pull requests and publish releases, unless your GitHub rules prevent it. It cannot edit workflow files, but it can change scripts that your workflows run. It cannot write to repositories you did not admit.
-- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them to almost any public website. Public HTTPS sites are reachable by default. Only sites on threat blocklists, blocklists you add, and your own networks are refused.
+- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them to almost any public website. Public HTTPS sites are reachable by default. Sandbox normally refuses only sites on threat blocklists, blocklists you add, and your own networks. If a blocklist you added cannot be loaded, it allows only a built-in list of sites until the blocklist loads again.
 - Programs and files left by one session stay. Files left behind can start programs again, even after a restart.
 
 Before you admit a repository, protect its main branch and require review on GitHub. Admit only repositories you would trust together.
