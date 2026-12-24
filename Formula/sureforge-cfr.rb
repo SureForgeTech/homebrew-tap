@@ -20,11 +20,12 @@ class SureforgeCfr < Formula
   def caveats
     <<~EOS
       This version covers every active CFR title by default. If you upgrade from
-      0.2.1, which covered Title 38 only, the next sync downloads the other titles
+      0.2.1, which covered Title 38 only, the next use downloads the other titles
       and needs about 2 GB of disk space.
 
       To keep Title 38 only, set this before you start cfr-free:
         export CFR_TITLES=38
+      If an AI app starts cfr-free for you, set it in that app's settings too.
     EOS
   end
 
