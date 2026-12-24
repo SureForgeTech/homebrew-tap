@@ -17,6 +17,17 @@ class SureforgeCfr < Formula
     bin.install_symlink libexec.glob("bin/*")
   end
 
+  def caveats
+    <<~EOS
+      This version covers every active CFR title by default. If you upgrade from
+      0.2.1, which covered Title 38 only, the next sync downloads the other titles
+      and needs about 2 GB of disk space.
+
+      To keep Title 38 only, set this before you start cfr-free:
+        export CFR_TITLES=38
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/cfr-free version")
   end
