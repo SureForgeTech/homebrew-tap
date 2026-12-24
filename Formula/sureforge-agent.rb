@@ -6,6 +6,12 @@ class SureforgeAgent < Formula
   sha256 "fda1db2a3f682286fa9af7e893a30b40f1f51c2a8bf0f8c3c963542b41e471a4"
   license "Apache-2.0"
 
+  # This repository releases more than one tool, so match only this tool's tags.
+  livecheck do
+    url "https://github.com/SureForgeTech/homebrew-tap.git"
+    regex(/^sureforge-agent-v(\d+(?:\.\d+)+(?:-[a-z]+\.\d+)?)$/i)
+  end
+
   depends_on arch: :arm64
   depends_on macos: :ventura
 

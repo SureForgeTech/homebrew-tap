@@ -6,6 +6,12 @@ class SureforgeSandbox < Formula
   sha256 "7ff2c2a999b120ff2da42163cb86279bde071267e2da10686d9b5e6ddebc99f4"
   license all_of: ["Apache-2.0", "MIT", "Python-2.0"]
 
+  # This repository releases more than one tool, so match only this tool's tags.
+  livecheck do
+    url "https://github.com/SureForgeTech/homebrew-tap.git"
+    regex(/^sureforge-sandbox-v(\d+(?:\.\d+)+(?:-[a-z]+\.\d+)?)$/i)
+  end
+
   depends_on arch: :arm64
   depends_on "gh"
   depends_on "lima"
