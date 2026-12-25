@@ -1,6 +1,6 @@
 # SureForge Sandbox
 
-SureForge Sandbox 0.7.0 is for Apple silicon Macs.
+SureForge Sandbox 0.7.1 is for Apple silicon Macs.
 
 To see what Sandbox promises and check it on your own Mac, read [What SureForge Sandbox promises](sandbox-safety.md) and run `oss-lane safety`. To try to break out yourself, with harmless decoys, run `oss-lane attack-test`.
 
@@ -93,7 +93,9 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 - Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
 - Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
 
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.0 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. On our Mac this took about 6 minutes.
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.1 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. On our Mac this took about 6 minutes.
+
+From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: delete files you no longer need first.
 
 From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see a `!` command that is still running, commands an agent left running in the background, or `oss-lane ask`, documentation or workflow publishing requests.
 
@@ -108,6 +110,8 @@ Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. A
 After you go back to 0.6.0, `oss-lane attack-test` is not available, and an upgrade can again say that a prompt is waiting when none is. Here too, settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
+
+Version 0.7.1 changes two program files that look after the VM. The package was built twice with identical contents, the program's own tests pass, and the disk change was tried on a scratch 10 GB disk. When it was released, it had not run in a real workspace. The results below are for earlier versions.
 
 For 0.7.0, the package was built twice with identical contents. On clean macOS test machines, a new install, an upgrade from 0.6.0, a rollback, an upgrade that was cut off and its repeat all worked, and the settings files stayed the same. The packaged attack test was tried on a small test VM: it failed when the VM was unprotected and passed when a firewall was added. That VM used a stand-in for Sandbox's proxy and did not have Sandbox's own setup.
 
