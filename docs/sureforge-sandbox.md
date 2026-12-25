@@ -1,6 +1,6 @@
 # SureForge Sandbox
 
-SureForge Sandbox 0.5.0 is for Apple silicon Macs.
+SureForge Sandbox 0.6.0 is for Apple silicon Macs.
 
 To see what Sandbox promises and check it on your own Mac, read [What SureForge Sandbox promises](sandbox-safety.md) and run `oss-lane safety`.
 
@@ -10,12 +10,12 @@ Sandbox keeps AI agents away from your Mac, your files and your own GitHub sign-
 
 - Ordinary OpenCode and Cursor chats, for all admitted repositories, run as one user in one VM and share one workspace folder.
 - One GitHub token covers every admitted repository. It can change code on any branch, including the main branch, merge pull requests and publish releases, unless your GitHub rules prevent it. It cannot edit workflow files, but it can change scripts that your workflows run. It cannot write to repositories you did not admit.
-- Anything that runs in the VM can read the model provider sign-ins and keys stored there, and could send them to almost any public website. Public HTTPS sites are reachable by default. Sandbox normally refuses only sites on threat blocklists, blocklists you add, and your own networks. If a blocklist you added cannot be loaded, it allows only a built-in list of sites until the blocklist loads again.
-- Programs and files left by one session stay. Files left behind can start programs again, even after a restart.
+- Anything that runs in the VM can read the model provider sign-ins and keys stored there, except the keys saved for `oss-lane ask`, and could send them to almost any public website. Public HTTPS sites are reachable by default. Sandbox normally refuses only sites on threat blocklists, blocklists you add, and your own networks. If a blocklist you added cannot be loaded, it allows only a built-in list of sites until the blocklist loads again. `oss-lane websites only-listed` limits Sandbox to that list and the sites you allow. That reduces where data can go; it does not stop data from leaving.
+- Programs and files left by one session stay. `oss-lane close-programs` ends the programs, but files left behind can start programs again, even after a restart.
 
 Before you admit a repository, protect its main branch and require review on GitHub. Admit only repositories you would trust together.
 
-`oss-lane ask` gives an answer without using the GitHub token. It runs as the same user as the workspace, so do not rely on its answers in a VM that has run an untrusted session.
+`oss-lane ask` gives an answer without using the GitHub token. It runs as its own user in the VM, and the coding agent cannot read its provider keys. Rebuild the VM before you rely on its answers after an untrusted session.
 
 **If you ran something you do not trust:**
 
@@ -23,7 +23,7 @@ Before you admit a repository, protect its main branch and require review on Git
 2. Run `oss-lane repository-refresh --apply --json` to replace the GitHub token.
 3. At each model provider, revoke the keys you stored in the VM and sign out its sessions, including Cursor. Do not put new keys or sign-ins into this VM.
 4. Check recent changes in every admitted repository.
-5. Treat the VM's files as unsafe and leave the VM stopped. There is no command to rebuild the VM from scratch, and a restart is not a clean start.
+5. Treat the VM's files as unsafe. Run `oss-lane rebuild` to erase the VM, with all chats, unpushed work, sign-ins and keys in it, then `oss-lane start` to build a new one. A restart alone is not a clean start.
 
 ## Install
 
@@ -47,14 +47,14 @@ Homebrew only unpacks files. `oss-lane setup` shows its plan, asks for your pass
 You need a Mac administrator account, and a GitHub account that administers the repositories you choose.
 
 1. Sign in to GitHub on the Mac with `gh auth login`, using that account. Sandbox uses this sign-in to check each repository before it lets agents use it. Without it, no repository is accepted.
-2. Create your own GitHub App with no webhooks. Give it Contents, Pull requests and Issues write, Metadata read, and organization Self-hosted runners read-only. Give it no Workflows or Administration permission.
+2. Create your own GitHub App with no webhooks. Give it Contents, Pull requests and Issues write, Actions and Metadata read, and organization Self-hosted runners read-only. Give it no Workflows or Administration permission.
 3. Install the app only on the public repositories you choose.
 4. Run `mkdir -p -m 700 ~/.config/sureforge-sandbox`, then save the app's private key there as `app.pem` with mode 600.
 5. Edit the three settings files that `oss-lane setup` names:
    - `public-repositories.json`: list your repositories in place of the example.
    - `oss-lane.json`: enter the app's owner, its App ID and installation ID as plain numbers without quotes, and the name of one private repository. Sandbox uses that repository to prove the app cannot read it.
    - `sandbox-host.json`: keep the defaults unless your key is stored somewhere else.
-6. Run `oss-lane upgrade`.
+6. Wait until `oss-lane check` says WORKING, then run `oss-lane upgrade`. The first start builds the VM and can take a while.
 7. Wait a minute, then run `oss-lane admitted-repositories --json` to see which repositories were accepted. Run it again if the status is `unknown`.
    - For the reason a repository was refused, look under `not_admitted` in `/Users/Shared/oss-lane/admitted-repositories.json`.
    - After you fix something on GitHub, run `oss-lane repository-refresh --apply --json` to check again at once.
@@ -78,19 +78,42 @@ Run `oss-lane chat` and name a GitHub repository in the prompt. The prompt stays
 
 Chat can start work on any repository that GitHub confirms is public, not only the ones you admitted. That gives no extra GitHub permissions. A private repository needs a separate offline worker and your approval first.
 
-## Existing private installs
+## Upgrade
 
-Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM may restart once, and one update job remains. `oss-lane rollback` returns to the earlier release.
+**First, when you come from a version before 0.6.0:**
+
+1. In your GitHub App's settings, set the repository permission Actions to read-only. Then accept the change on the App's installation page. If you upgrade first, Sandbox loses all its GitHub access until you accept.
+2. If you ran something you do not trust, revoke the provider keys you had saved for `oss-lane ask`. Before 0.6.0 the coding agent could read them. After the upgrade, follow [the steps for something you do not trust](#what-sandbox-separates-and-what-it-does-not), and save new keys only in the rebuilt VM.
+3. Finish your work in Sandbox and close its chats. The upgrade below then needs `--close-chats` while the workspace runs, because earlier versions cannot say whether a chat is working. It ends open chats.
+
+**Then upgrade:**
+
+- Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
+- Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
+
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM may restart once, and one update job remains.
+
+From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see `oss-lane ask`, documentation or workflow publishing requests.
+
+### Go back to the earlier release
+
+Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. After you go back to a release before 0.6.0:
+
+- Public websites are open again, even if you had chosen `only-listed`.
+- `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
+- Settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
 
 Version 0.4.0 was tested on clean macOS test machines with no GitHub sign-in: clean install, upgrade from 0.3.26, an interrupted upgrade, rollback and a repeat upgrade.
 
+For 0.6.0, the package was built twice with identical contents. On clean macOS test machines, a new install, an upgrade from 0.5.0, a rollback, an upgrade that was cut off and its repeat all worked, and the settings files stayed the same. Rebuilding the VM, closing leftover programs and the separate `ask` user were tried in a real VM, without the hidden accounts and firewall that setup adds.
+
 Before release, the 0.5.0 package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations, Build chat and the safety report were tested with test programs, not in a running VM.
 
 On 24 December 2026, one real Mac was upgraded from 0.4.1 to 0.5.0. Its VM kept running through the upgrade and the safety report passed. See [what has and has not been proven](sandbox-safety.md#what-has-and-has-not-been-proven).
 
-**Not yet tested: a new install, or starting a stopped VM, on this build.** The test machines cannot run a VM inside a VM. In the 0.4.0 upgrade tests the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
+**Not yet tested: starting a real VM on the installed 0.6.0 package, and reading GitHub Actions results with the App.** The test machines cannot run a VM inside a VM. In the 0.4.0 upgrade tests the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback --close-chats`, and read [what going back changes](#go-back-to-the-earlier-release).
 
 ## Known limits
 
