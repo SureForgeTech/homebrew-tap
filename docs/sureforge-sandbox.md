@@ -88,9 +88,9 @@ Your VM, its disk and workspaces, your GitHub settings and your key are kept. Th
 
 1. In your GitHub App's settings, set the repository permission Actions to read-only. Then accept the change on the App's installation page. If you upgrade first, Sandbox loses all its GitHub access until you accept.
 2. Finish your work in Sandbox and close its chats. Then run `oss-lane upgrade --close-chats`. Earlier versions cannot say whether a chat is working, so this first upgrade needs `--close-chats` while the workspace runs. It ends open chats.
-3. If you ran something you do not trust, replace the provider keys you had saved for `oss-lane ask`. Before 0.6.0 the coding agent could read them.
+3. If you ran something you do not trust, revoke the provider keys you had saved for `oss-lane ask` before you upgrade. Before 0.6.0 the coding agent could read them. After the upgrade, follow [the steps for something you do not trust](#what-sandbox-separates-and-what-it-does-not), and save new keys only in the rebuilt VM.
 
-From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` stop without a change while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see `oss-lane ask`, documentation or workflow publishing requests.
+From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see `oss-lane ask`, documentation or workflow publishing requests.
 
 ### Go back to the earlier release
 
@@ -98,6 +98,7 @@ Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. A
 
 - Public websites are open again, even if you had chosen `only-listed`.
 - `oss-lane ask` needs its provider key saved again.
+- Settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
 
