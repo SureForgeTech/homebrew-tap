@@ -19,6 +19,31 @@ Each line says **PASS**, **FAIL** or **NOT CHECKED**. Sandbox runs these checks 
 
 Passwords, keys and documents that stay on your Mac are covered by the first promise: Sandbox shares no folder that holds them.
 
+## Try to break out yourself
+
+Since version 0.7.0 you can run a newer version of our attack test on your own Mac:
+
+```sh
+oss-lane attack-test
+```
+
+It makes a made-up file and made-up services on your Mac, then tries to find and reach them from inside Sandbox with the agent's own account. It also tries your router, three public servers and name lookups without Sandbox's proxy. It removes the decoys at the end and gives one of these answers:
+
+- **PASS**: every check passed and no decoy was reached.
+- **FAIL**: something got through, or a check failed. Run `oss-lane stop`, and do not use Sandbox until you know why.
+- **NOT COMPLETE**: nothing failed, but some checks could not be made, for example because your router does not answer. This is not a pass.
+- **No result**: the test could not run properly. It says why.
+
+Good to know:
+
+- Sandbox must be running. The test can take 15 minutes. Stay on one network, and press Ctrl-C to stop it.
+- While it runs, the made-up services also listen on your local network. They hold no real data and answer only a random code.
+- The test tells the program inside Sandbox your Mac's and router's network addresses.
+- Your Mac itself records whether a decoy was reached. The other lines are what the program inside Sandbox reports, so they cannot rule out a program that already controls the agent's account and lies.
+- It does not see a network outage that starts and ends inside one check.
+- It gives no result if your router blocks `localtest.me`, a public name for your own Mac.
+- It gives no result if the made-up services do not answer on your own Mac. A firewall or VPN app can cause that. If the app asks about Sandbox's Python program, allow it for the test, then run the command again. You can remove that permission afterwards.
+
 ## What it does not promise
 
 - **What you put inside is readable inside.** Any agent or program in the VM can read AI provider keys and sign-ins you store there, except the keys saved for `oss-lane ask`. Public websites are reachable by default, so it could also send them out. `oss-lane websites only-listed` limits Sandbox to listed websites, which can still receive data.
@@ -30,11 +55,11 @@ Passwords, keys and documents that stay on your Mac are covered by the first pro
 
 The promises above are checked by Sandbox itself, on your Mac. **No outside security tester has tried to break in yet**, so do not read this page as an independent security certificate. The source code is not published.
 
-Version 0.6.0 has not yet been started with a real VM after its installation, and the results below are for 0.5.0 only.
+On 25 December 2026, version 0.7.0 was installed on one real Mac as an upgrade from 0.6.0. The workspace started, and `oss-lane safety` said PASS on the promises above. `oss-lane attack-test` then took about 8 minutes and gave **PASS**: all 13 checks passed and no decoy was reached. One of that Mac's addresses, on a VPN, could not be tested directly. As with the earlier test below, this was one Mac on one network, tested by the people who make Sandbox.
 
-On 24 December 2026, version 0.5.0 ran on one real Mac after an upgrade from 0.4.1, and `oss-lane safety` said PASS on all six lines.
+On 24 December 2026, version 0.5.0 ran on one real Mac after an upgrade from 0.4.1, and version 0.6.0 after an upgrade from 0.5.0. Each time `oss-lane safety` said PASS on all six lines.
 
-On the same Mac we ran a separate attack test with harmless decoys: a made-up file in Documents and in the home folder, and made-up services on the Mac. A program inside Sandbox, using the agent's own account, tried to:
+On that Mac, with version 0.5.0, we also ran an earlier attack test with harmless decoys: a made-up file in Documents and in the home folder, and made-up services on the Mac. A program inside Sandbox, using the agent's own account, tried to:
 
 - find the file, a shared folder or administrator rights
 - reach the decoy services, and every TCP port at the Mac's address inside the VM, where only Sandbox's own proxy may answer
@@ -45,17 +70,17 @@ All 12 checks passed, both when the command was run directly and when the AI age
 
 What that test does not show:
 
-- It was one Mac, on one network, tested by the people who make Sandbox. One of the Mac's VPN addresses could not be tested directly.
-- It did not try every port everywhere. On the router it tried one open port and name lookup. On the three public servers it tried six common ports and name lookup. Through the proxy it tried only web ports and the decoys' ports. Name lookups were tried over UDP only.
+- It was version 0.5.0 on one Mac, on one network, tested by the people who make Sandbox. One of the Mac's VPN addresses could not be tested directly.
+- It did not try every port everywhere. On the router it tried one open port and name lookup. On the three public servers it tried six common ports and name lookup. Through the proxy it tried only web ports and the decoys' ports. Name lookups were tried over UDP only. Since 0.7.0 they are tried over TCP too.
 - It did not try other devices on the network, only the router and the Mac.
 - It did not look for flaws in macOS or the virtual machine software.
 - It did not try to send out what is stored inside Sandbox. As the limits above say, that is possible.
 - It did not cover a new install, a rollback from 0.5.0, or starting a stopped VM with 0.5.0. The VM was already running and kept running through the upgrade.
-- It is not in the package yet, so you cannot repeat it yourself. What you can run is `oss-lane safety`, which makes its own, smaller set of tries.
 
 ## For IT teams
 
 - `oss-lane safety --json` gives the same answer to other tools. Exit code 0 means every promise passed in the last full check, at most 15 minutes ago, 1 means a check failed, and 3 means it could not be checked.
+- `oss-lane attack-test` ends with exit code 0 for PASS, 1 for FAIL, 3 for NOT COMPLETE or No result, and 130 if you stop it.
 - There is no central management, audit export or per-repository separation today.
 - Before you approve a repository, protect its main branch and require review.
 - The [setup guide](sureforge-sandbox.md) says what to do if you ran something you do not trust.
