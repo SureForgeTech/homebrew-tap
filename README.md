@@ -43,10 +43,10 @@ brew list --cask --versions sureforge-capture
 | `sureforge-terminal` | SureForge Terminal: local-first SSH client with sessions, SFTP, snippets and port forwards | App (Apple silicon, macOS 13+) |
 | `sureforge-sandbox` | SureForge Sandbox: workspace for AI agents, sealed off from your Mac, with limited GitHub access (command: `oss-lane`). Read the [setup guide](docs/sureforge-sandbox.md) first | Command-line tool (Apple silicon; installs Lima, uv and the GitHub CLI automatically) |
 | `sureforge-agent` | SureForge Agent (preview): say what you want changed, and Claude Code or Codex writes it, your check runs and a second AI session reviews it before a pull request opens (command: `sureforge`). Read the [setup guide](docs/sureforge-agent.md) first | Command-line tool (Apple silicon, macOS 13.5+; includes its own copy of Node.js) |
-| `sureforge-cfr` | Self-hosted Title 38 CFR index with an MCP server and HTTP API (command: `cfr-free`) | Command-line tool (needs Node.js, installed automatically) |
+| `sureforge-cfr` | Self-hosted Code of Federal Regulations index (all active titles) with an MCP server and HTTP API (command: `cfr-free`) | Command-line tool (needs Node.js, installed automatically) |
 
 The apps are signed with the ABD Enterprises, Inc. Apple Developer ID and notarized by Apple. Each entry installs the
-release pinned in this tap; the tap is updated when a project publishes a new release.
+release pinned in this tap, which can trail a project's newest release until the tap is updated.
 
 ## Reporting problems
 
