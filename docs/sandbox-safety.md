@@ -21,7 +21,7 @@ Passwords, keys and documents that stay on your Mac are covered by the first pro
 
 ## What it does not promise
 
-- **What you put inside is readable inside.** Any agent or program in the VM can read AI provider keys and sign-ins you store there. Public websites are reachable, so it could also send them out.
+- **What you put inside is readable inside.** Any agent or program in the VM can read AI provider keys and sign-ins you store there, except the keys saved for `oss-lane ask`. Public websites are reachable by default, so it could also send them out. `oss-lane websites only-listed` limits Sandbox to listed websites, which can still receive data.
 - **Approved repositories are not kept apart.** They share one workspace and one GitHub token. That token can change code in every repository you approved. It cannot write to repositories you did not approve. Any public repository can be read, as anyone can read it.
 - **Your Mac still has to be healthy.** A program already running as you on the Mac is outside what Sandbox protects against.
 - **No software is unbreakable.** A flaw in macOS, the virtual machine software or Sandbox could break these promises.
@@ -30,7 +30,7 @@ Passwords, keys and documents that stay on your Mac are covered by the first pro
 
 These are Sandbox's own checks, run on your Mac. **No outside security tester has tried to break in yet**, so do not read this page as an independent security certificate. The source code is not published.
 
-Versions 0.5.0 and 0.6.0 have not yet been started with a real VM on a test machine, and the safety report was tested with test programs only. The first real result comes from your own Mac.
+The installed 0.5.0 and 0.6.0 packages have not yet been started with a real VM on a test machine, and the safety report was tested with test programs only. The first real result comes from your own Mac.
 
 ## For IT teams
 
