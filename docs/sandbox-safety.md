@@ -30,7 +30,7 @@ Passwords, keys and documents that stay on your Mac are covered by the first pro
 
 These are Sandbox's own checks, run on your Mac. **No outside security tester has tried to break in yet**, so do not read this page as an independent security certificate. The source code is not published.
 
-Version 0.5.0 has not yet been started with a real VM on a test machine, and the safety report was tested with test programs only. The first real result comes from your own Mac.
+Versions 0.5.0 and 0.6.0 have not yet been started with a real VM on a test machine, and the safety report was tested with test programs only. The first real result comes from your own Mac.
 
 ## For IT teams
 
