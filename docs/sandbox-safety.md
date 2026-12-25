@@ -28,7 +28,7 @@ Passwords, keys and documents that stay on your Mac are covered by the first pro
 
 ## What has and has not been proven
 
-These are Sandbox's own checks, run on your Mac. **No outside security tester has tried to break in yet**, so do not read this page as an independent security certificate. The source code is not published.
+The promises above are checked by Sandbox itself, on your Mac. **No outside security tester has tried to break in yet**, so do not read this page as an independent security certificate. The source code is not published.
 
 Version 0.6.0 has not yet been started with a real VM after its installation, and the results below are for 0.5.0 only.
 
@@ -41,15 +41,16 @@ On the same Mac we ran a separate attack test with harmless decoys: a made-up fi
 - get to the Mac and the router through Sandbox's proxy
 - reach the router, three public servers and name lookups without the proxy
 
-All 12 checks passed, both when the command was run directly and when the AI agent ran it. The Mac then confirmed that its decoys still worked and that nothing from the test had reached them.
+All 12 checks passed, both when the command was run directly and when the AI agent ran it. The Mac then confirmed that its decoys still worked and that nothing from the test had reached them. The other results are as the program inside Sandbox reported them.
 
 What that test does not show:
 
 - It was one Mac, on one network, tested by the people who make Sandbox. One of the Mac's VPN addresses could not be tested directly.
-- It did not try every port everywhere. On the router it tried one open port and name lookup. Through the proxy it tried only web ports and the decoys' ports. Name lookups were tried over UDP only.
+- It did not try every port everywhere. On the router it tried one open port and name lookup. On the three public servers it tried six common ports and name lookup. Through the proxy it tried only web ports and the decoys' ports. Name lookups were tried over UDP only.
+- It did not try other devices on the network, only the router and the Mac.
 - It did not look for flaws in macOS or the virtual machine software.
 - It did not try to send out what is stored inside Sandbox. As the limits above say, that is possible.
-- It did not cover a new install, or starting a stopped VM with 0.5.0. The VM was already running and kept running through the upgrade.
+- It did not cover a new install, a rollback from 0.5.0, or starting a stopped VM with 0.5.0. The VM was already running and kept running through the upgrade.
 - It is not in the package yet, so you cannot repeat it yourself. What you can run is `oss-lane safety`, which makes its own, smaller set of tries.
 
 ## For IT teams
