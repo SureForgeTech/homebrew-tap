@@ -80,15 +80,18 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 
 ## Upgrade
 
-Run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`. If you still have an older private install, use the full path the first time: `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
-
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM restarts once, and one update job remains.
-
-**Before you upgrade to 0.6.0 from an earlier version:**
+**First, when you come from a version before 0.6.0:**
 
 1. In your GitHub App's settings, set the repository permission Actions to read-only. Then accept the change on the App's installation page. If you upgrade first, Sandbox loses all its GitHub access until you accept.
-2. Finish your work in Sandbox and close its chats. Then run `oss-lane upgrade --close-chats`. Earlier versions cannot say whether a chat is working, so this first upgrade needs `--close-chats` while the workspace runs. It ends open chats.
-3. If you ran something you do not trust, revoke the provider keys you had saved for `oss-lane ask` before you upgrade. Before 0.6.0 the coding agent could read them. After the upgrade, follow [the steps for something you do not trust](#what-sandbox-separates-and-what-it-does-not), and save new keys only in the rebuilt VM.
+2. If you ran something you do not trust, revoke the provider keys you had saved for `oss-lane ask`. Before 0.6.0 the coding agent could read them. After the upgrade, follow [the steps for something you do not trust](#what-sandbox-separates-and-what-it-does-not), and save new keys only in the rebuilt VM.
+3. Finish your work in Sandbox and close its chats. The upgrade below then needs `--close-chats` while the workspace runs, because earlier versions cannot say whether a chat is working. It ends open chats.
+
+**Then upgrade:**
+
+- Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
+- Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
+
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM restarts once, and one update job remains.
 
 From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see `oss-lane ask`, documentation or workflow publishing requests.
 
@@ -97,7 +100,7 @@ From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while 
 Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. After you go back to a release before 0.6.0:
 
 - Public websites are open again, even if you had chosen `only-listed`.
-- `oss-lane ask` needs its provider key saved again.
+- `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
 - Settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
