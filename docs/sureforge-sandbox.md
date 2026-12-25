@@ -80,15 +80,17 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 
 ## Existing private installs
 
-Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM restarts once, and one update job remains. `oss-lane rollback` returns to the earlier release.
+Run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`. Your VM, its disk and workspaces, your GitHub settings and your key are kept. The VM may restart once, and one update job remains. `oss-lane rollback` returns to the earlier release.
 
 ## What was tested
 
 Version 0.4.0 was tested on clean macOS test machines with no GitHub sign-in: clean install, upgrade from 0.3.26, an interrupted upgrade, rollback and a repeat upgrade.
 
-For 0.5.0, the package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations, Build chat and the safety report were tested with test programs, not in a running VM.
+Before release, the 0.5.0 package was built twice with identical contents and its commands were started on a clean test machine. Its setup and upgrade were not repeated there. Listing, finding and reopening conversations, Build chat and the safety report were tested with test programs, not in a running VM.
 
-**Not yet tested: starting a real VM on this build.** The test machines cannot run a VM inside a VM. In the 0.4.0 upgrade tests the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
+On 24 December 2026, one real Mac was upgraded from 0.4.1 to 0.5.0. Its VM kept running through the upgrade and the safety report passed. See [what has and has not been proven](sandbox-safety.md#what-has-and-has-not-been-proven).
+
+**Not yet tested: a new install, or starting a stopped VM, on this build.** The test machines cannot run a VM inside a VM. In the 0.4.0 upgrade tests the VM was represented by its files, which were confirmed unchanged. If the workspace does not start after an upgrade, run `oss-lane rollback`.
 
 ## Known limits
 
