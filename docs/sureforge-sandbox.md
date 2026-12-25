@@ -93,9 +93,9 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 - Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
 - Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
 
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.1 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. On our Mac this took about 6 minutes.
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.1 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. Upgrading to 0.7.0 took about 6 minutes on our Mac.
 
-From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: delete files you no longer need first.
+From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: free well over 1 GiB first. Going back to an earlier release does not undo this.
 
 From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see a `!` command that is still running, commands an agent left running in the background, or `oss-lane ask`, documentation or workflow publishing requests.
 
