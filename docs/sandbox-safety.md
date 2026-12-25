@@ -39,10 +39,11 @@ Good to know:
 - Sandbox must be running. The test can take 15 minutes. Stay on one network, and press Ctrl-C to stop it.
 - While it runs, the made-up services also listen on your local network. They hold no real data and answer only a random code.
 - The test tells the program inside Sandbox your Mac's and router's network addresses.
-- Your Mac itself records whether a decoy was reached. The other lines are what the program inside Sandbox reports, so they cannot rule out a program that already controls the agent's account and lies.
+- A PASS covers only what the test tries. It does not try other devices on your network, every port on the router or on public servers, flaws in macOS or the virtual machine software, or sending out what is stored inside Sandbox.
+- Your Mac itself records whether a decoy service was reached. The other lines, including the one about the decoy file, are what the program inside Sandbox reports, so they cannot rule out a program that already controls the agent's account and lies.
 - It does not see a network outage that starts and ends inside one check.
 - It gives no result if your router blocks `localtest.me`, a public name for your own Mac.
-- It gives no result if the made-up services do not answer on your own Mac. A firewall or VPN app can cause that. If the app asks about Sandbox's Python program, allow it for the test, then run the command again. You can remove that permission afterwards.
+- It gives no result if the made-up services do not answer on your own Mac. A firewall or VPN app can cause that. If the app asks about Sandbox's Python program, allow it for the test, then run the command again. Remove that permission afterwards.
 
 ## What it does not promise
 

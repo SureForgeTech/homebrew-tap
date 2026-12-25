@@ -93,7 +93,7 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 - Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
 - Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
 
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.0 restarts the VM once and closes open chats. One update job remains.
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.0 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. On our Mac this took about 6 minutes.
 
 From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see a `!` command that is still running, commands an agent left running in the background, or `oss-lane ask`, documentation or workflow publishing requests.
 
@@ -105,7 +105,7 @@ Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. A
 - `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
 - Settings you changed since the upgrade return to their earlier values.
 
-After you go back to 0.6.0, `oss-lane attack-test` is not available, and an upgrade can again say that a prompt is waiting when none is. Settings you changed since the upgrade return to their earlier values.
+After you go back to 0.6.0, `oss-lane attack-test` is not available, and an upgrade can again say that a prompt is waiting when none is. Here too, settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
 
@@ -123,7 +123,7 @@ On the same day that Mac was upgraded from 0.5.0 to 0.6.0. Its VM restarted, the
 
 On 25 December 2026 that Mac was upgraded from 0.6.0 to 0.7.0. Its VM restarted, the workspace came back after about 6 minutes, the settings files stayed the same, the safety report passed and `oss-lane attack-test` gave PASS. An earlier build of 0.7.0, never released, could not start its workspace on that Mac. `oss-lane rollback` returned it to 0.6.0, and the cause was fixed before this release.
 
-**Limits of these tests:** the clean test machines cannot run a VM inside a VM, so only one real Mac has started a VM on 0.7.0. The clean-machine tests of 0.7.0 used that earlier build. The released package differs from it in two program files that prepare the VM. If the workspace does not start after an upgrade, run `oss-lane rollback --close-chats`, and read [what going back changes](#go-back-to-the-earlier-release).
+**Limits of these tests:** the clean test machines cannot run a VM inside a VM, so only one real Mac has started a VM on 0.7.0. The clean-machine and small test VM tests of 0.7.0 used that earlier build. The released package differs from it in two program files that prepare the VM. The attack test is the same in both. If the workspace does not start after an upgrade, run `oss-lane rollback --close-chats`, and read [what going back changes](#go-back-to-the-earlier-release).
 
 ## Known limits
 
