@@ -96,7 +96,7 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 
 Your VM, its disk and workspaces, your GitHub settings and your key are kept. An upgrade can restart the VM and close open chats. It asks for your password only when the protected programs change. One update job remains. Upgrading to 0.7.0 took about 6 minutes on our Mac. If you stop the command while it waits, run `oss-lane check` until it says WORKING.
 
-Versions before public websites were opened, such as 0.3.26, reached only the listed websites. From 0.7.2 on, an upgrade keeps that setting. Packages before 0.7.2 opened all public websites. `oss-lane websites` shows the setting.
+Versions before public websites were opened, such as 0.3.26, reached only the listed websites. From 0.7.2 on, an upgrade keeps that setting. Upgrading with a package from 0.4.1 to 0.7.1 opened all public websites. `oss-lane websites` shows the setting, and `oss-lane websites only-listed` limits it again.
 
 From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: free well over 1 GiB first. Going back to an earlier release does not undo this.
 
@@ -106,7 +106,7 @@ From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while 
 
 Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. After you go back to a release before 0.6.0:
 
-- Public websites are open again, even if you had chosen `only-listed`.
+- Public websites are open again, even if you had chosen `only-listed`. Releases before 0.4.1 reach only the listed websites.
 - `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
 - Settings you changed since the upgrade return to their earlier values.
 
