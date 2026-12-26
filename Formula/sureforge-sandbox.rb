@@ -1,9 +1,9 @@
 class SureforgeSandbox < Formula
   desc "Workspace for AI agents, sealed off from your Mac"
   homepage "https://github.com/SureForgeTech/homebrew-tap"
-  url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.7.1/sureforge-sandbox-0.7.1-macos-arm64.tar.gz"
-  version "0.7.1"
-  sha256 "e987752f9e362786a4020704b5b66b34ee9cf7bcda5ff69f592368b77018169a"
+  url "https://github.com/SureForgeTech/homebrew-tap/releases/download/sureforge-sandbox-v0.7.2/sureforge-sandbox-0.7.2-macos-arm64.tar.gz"
+  version "0.7.2"
+  sha256 "b3c0eba9d5334e81b288db029cd00fc2e3a3666deaacbed00b78c1fb891ff6bf"
   license all_of: ["Apache-2.0", "MIT", "Python-2.0"]
 
   # This repository releases more than one tool, so match only this tool's tags.
@@ -56,7 +56,7 @@ class SureforgeSandbox < Formula
       Setup guide and known limits:
         https://github.com/SureForgeTech/homebrew-tap/blob/main/docs/sureforge-sandbox.md
 
-      After each `brew upgrade`, including upgrades of lima, uv or gh, run:
+      To update Sandbox, and after a `brew upgrade` of lima, uv or gh, run:
         #{opt_bin}/oss-lane upgrade
 
       To go back to the earlier release:

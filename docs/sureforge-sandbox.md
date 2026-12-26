@@ -1,6 +1,6 @@
 # SureForge Sandbox
 
-SureForge Sandbox 0.7.1 is for Apple silicon Macs.
+SureForge Sandbox 0.7.2 is for Apple silicon Macs.
 
 To see what Sandbox promises and check it on your own Mac, read [What SureForge Sandbox promises](sandbox-safety.md) and run `oss-lane safety`. To try to break out yourself, with harmless decoys, run `oss-lane attack-test`.
 
@@ -90,10 +90,13 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 
 **Then upgrade:**
 
-- Installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
+- Version 0.7.2 or later: run `oss-lane upgrade`. It lets Homebrew download the newest version, installs it and waits until Sandbox works. If Sandbox does not start, it says why and offers to go back.
+- Earlier version, installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
 - Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
 
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. Upgrading to 0.7.1 restarts the VM once and closes open chats. One update job remains. The command can finish before the workspace is ready: run `oss-lane check` until it says WORKING. Upgrading to 0.7.0 took about 6 minutes on our Mac.
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. An upgrade can restart the VM and close open chats. It asks for your password only when the protected programs change. One update job remains. Upgrading to 0.7.0 took about 6 minutes on our Mac. If you stop the command while it waits, run `oss-lane check` until it says WORKING.
+
+Versions before public websites were opened, such as 0.3.26, reached only the listed websites. From 0.7.2 on, an upgrade keeps that setting. Upgrading with a package from 0.4.1 to 0.7.1 opened all public websites. `oss-lane websites` shows the setting, and `oss-lane websites only-listed` limits it again.
 
 From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: free well over 1 GiB first. Going back to an earlier release does not undo this.
 
@@ -103,13 +106,15 @@ From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while 
 
 Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. After you go back to a release before 0.6.0:
 
-- Public websites are open again, even if you had chosen `only-listed`.
+- Public websites are open again, even if you had chosen `only-listed`. Releases before 0.4.1 reach only the listed websites.
 - `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
 - Settings you changed since the upgrade return to their earlier values.
 
 After you go back to 0.6.0, `oss-lane attack-test` is not available, and an upgrade can again say that a prompt is waiting when none is. Here too, settings you changed since the upgrade return to their earlier values.
 
 ## What was tested
+
+Version 0.7.2 changes the upgrade command, the reasons that Sandbox gives when it does not start, and the name of the release in its report. The package was built twice with identical contents, and the program's own tests pass. When it was released, it had not run in a real workspace.
 
 Version 0.7.1 changes two program files that look after the VM. The package was built twice with identical contents, the program's own tests pass, and the disk change was tried on a scratch 10 GB disk. When it was released, it had not run in a real workspace. The results below are for earlier versions.
 
@@ -136,7 +141,7 @@ On 25 December 2026 that Mac was upgraded from 0.6.0 to 0.7.0. Its VM restarted,
 - Sandbox uses a pinned earlier version of SureForge AirGap. VMs made by it are not accepted by the current AirGap version.
 - An existing VM whose settings file was edited by hand may not receive the rule that keeps guest ports off the Mac, and setup does not report this.
 - `oss-lane remove` leaves the VM, settings, the `oss-lane` account, the shared folders and `/Library/SureForge/Sandbox` in place, and your home folder stays private to you. Run it before `brew uninstall`.
-- After any `brew upgrade` of Sandbox, Lima, uv or gh, run `oss-lane upgrade`.
+- After any `brew upgrade` that includes Sandbox, Lima, uv or gh, run `oss-lane upgrade`.
 - The agent instructions in the VM are defaults. Edit them to suit your own way of working.
 
 ## Licence
