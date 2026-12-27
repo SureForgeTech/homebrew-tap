@@ -1,6 +1,6 @@
 # SureForge Sandbox
 
-SureForge Sandbox 0.7.2 is for Apple silicon Macs.
+SureForge Sandbox 0.7.3 is for Apple silicon Macs.
 
 To see what Sandbox promises and check it on your own Mac, read [What SureForge Sandbox promises](sandbox-safety.md) and run `oss-lane safety`. To try to break out yourself, with harmless decoys, run `oss-lane attack-test`.
 
@@ -90,21 +90,21 @@ Chat can start work on any repository that GitHub confirms is public, not only t
 
 **Then upgrade:**
 
-- Version 0.7.2 or later: run `oss-lane upgrade`. It lets Homebrew download the newest version, installs it and waits until Sandbox works. If Sandbox does not start, it says why and offers to go back.
+- Version 0.7.2 or later: run `oss-lane upgrade` to download and apply the update. With 0.7.3 or later, an update that restarts Sandbox waits for you to stop the workspace first. Let your work finish, run `oss-lane stop`, wait for it to report stopped, and run the upgrade again. Run `oss-lane start` after the upgrade finishes.
 - Earlier version, installed with Homebrew: run `brew upgrade sureforge-sandbox`, then `oss-lane upgrade`.
 - Older private install: do the first three commands under [Install](#install), but not `oss-lane setup`. Then run `/opt/homebrew/opt/sureforge-sandbox/bin/oss-lane upgrade`.
 
-Your VM, its disk and workspaces, your GitHub settings and your key are kept. An upgrade can restart the VM and close open chats. It asks for your password only when the protected programs change. One update job remains. Upgrading to 0.7.0 took about 6 minutes on our Mac. If you stop the command while it waits, run `oss-lane check` until it says WORKING.
+Your VM, its disk and workspaces, your GitHub settings and your key are kept. The upgrade asks for your password only when the protected programs change. One update job remains. After starting the workspace, run `oss-lane check` to verify it is working.
 
 Versions before public websites were opened, such as 0.3.26, reached only the listed websites. From 0.7.2 on, an upgrade keeps that setting. Upgrading with a package from 0.4.1 to 0.7.1 opened all public websites. `oss-lane websites` shows the setting, and `oss-lane websites only-listed` limits it again.
 
 From 0.7.1 on, Sandbox keeps 1 GiB of the VM's disk for its own upkeep, so your chats have that much less space. It does not free space on a disk that is already full: free well over 1 GiB first. Going back to an earlier release does not undo this.
 
-From 0.6.0 on, `oss-lane upgrade`, `setup` and `rollback` do not go ahead while an OpenCode chat works, one of the newest 50 conversations has a waiting prompt, Cursor is open, or Sandbox cannot tell. Run the command again later, or add `--close-chats` to go on and end open chats. The check does not see a `!` command that is still running, commands an agent left running in the background, or `oss-lane ask`, documentation or workflow publishing requests.
+From 0.7.3 on, the installer checks for working chats, waiting prompts, OpenCode shell commands in known directories, and open Cursor sessions. OpenCode can leave a shell running in the old directory after a chat moves. Let work finish before stopping the workspace, including any detached commands. The `--close-chats` option remains available when you are prepared to interrupt work.
 
 ### Go back to the earlier release
 
-Run `oss-lane rollback`. If the workspace is not working, add `--close-chats`. After you go back to a release before 0.6.0:
+Let work finish, stop the workspace, and run `oss-lane rollback`. Run `oss-lane start` when rollback finishes. If the workspace cannot confirm shutdown, use `--close-chats` only if you accept interrupting work. After you go back to a release before 0.6.0:
 
 - Public websites are open again, even if you had chosen `only-listed`. Releases before 0.4.1 reach only the listed websites.
 - `oss-lane ask` needs its provider key saved again, and the coding agent can read that key there. Leave `ask` without a key until you are back on 0.6.0 or later.
